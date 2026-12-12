@@ -623,6 +623,14 @@ function AgentPanel({
       }}
     >
       <summary className="cursor-pointer font-semibold">{t("requirements.agent")}</summary>
+      {!settings && error && error !== "memory_projection_conflict" && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm" role="alert">
+          <span>{errorLabel(error, t)}</span>
+          <button type="button" className={buttonClass} disabled={busy} onClick={() => void act(load, { readOnly: true })}>
+            {t("common.retry")}
+          </button>
+        </div>
+      )}
       {(error === "memory_projection_conflict" || memoryConflict) && (
         <section className="mt-4 space-y-3 rounded-lg border border-subtle p-3">
           <p className="text-sm">{t("requirements.clarifications.memory_projection_conflict")}</p>
