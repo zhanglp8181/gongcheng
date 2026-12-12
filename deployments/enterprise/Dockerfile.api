@@ -1,0 +1,32 @@
+FROM ghcr.io/astral-sh/uv:0.12.21@sha256:a7aed3216253ee804de3e2d8afa5073baa1a177335345d43845cd4165e43b711 AS uv
+FROM hzbtkbx5vqtzt01mca.xuanyuan.run/python:3.12.12-alpine
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    UV_PROJECT_ENVIRONMENT=/usr/local \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_COMPILE_BYTECODE=1 \
+    UV_CACHE_DIR=/tmp/uv-cache \
+    GRPC_DEFAULT_SSL_ROOTS_FILE_PATH=/etc/ssl/certs/ca-certificates.crt
+
+WORKDIR /code
+RUN sed -i 's|dl-cdn.alpinelinux.org|mirrors.aliyun.com|g' /etc/apk/repositories
+RUN apk add --no-cache bash libpq libxslt xmlsec ca-certificates openssl libffi-dev
+COPY apps/api/pyproject.toml apps/api/uv.lock ./
+COPY --from=uv /uv /usr/local/bin/uv
+# This test image uses the locked prebuilt psycopg-binary wheel instead of the
+# source-built psycopg-c production group. All exported packages retain their hashes.
+RUN --mount=type=cache,id=plane-enterprise-uv,target=/tmp/uv-cache \
+    uv export --locked --no-default-groups --group production --group dev \
+      --no-emit-package psycopg-c --no-emit-package ruff --no-emit-package django-debug-toolbar \
+      --no-emit-project -o /tmp/requirements.txt \
+    && uv pip install --system --no-deps --require-hashes \
+      --index-url https://mirrors.aliyun.com/pypi/simple/ -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
+COPY apps/api/manage.py apps/api/package.json ./
+COPY apps/api/plane ./plane
+COPY apps/api/templates ./templates
+COPY apps/api/bin ./bin
+RUN mkdir -p /code/plane/logs && chmod +x /code/bin/*
+EXPOSE 8000

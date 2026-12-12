@@ -1,0 +1,35 @@
+ARG PLANE_FRONTEND_BASE_IMAGE
+FROM ${PLANE_FRONTEND_BASE_IMAGE} AS build
+
+WORKDIR /app
+# Remove the previous source and build outputs while retaining only installed
+# node_modules. COPY then cannot leave deleted source files in the new image.
+RUN for directory in /app/apps/* /app/packages/*; do \
+      if [ -d "$directory" ]; then \
+        find "$directory" -mindepth 1 -maxdepth 1 ! -name node_modules -exec rm -rf {} +; \
+      fi; \
+    done \
+    && find /app -mindepth 1 -maxdepth 1 ! -name apps ! -name packages ! -name node_modules -exec rm -rf {} +
+COPY . .
+ARG PLANE_PUBLIC_HOST=localhost
+ENV CI=1 \
+    TURBO_TELEMETRY_DISABLED=1 \
+    VITE_API_BASE_URL="" \
+    VITE_WEB_BASE_URL="http://${PLANE_PUBLIC_HOST}:6676" \
+    VITE_ADMIN_BASE_URL="http://${PLANE_PUBLIC_HOST}:6677" \
+    VITE_ADMIN_BASE_PATH="/god-mode" \
+    VITE_SPACE_BASE_URL="http://${PLANE_PUBLIC_HOST}:6678" \
+    VITE_SPACE_BASE_PATH="/spaces" \
+    VITE_LIVE_BASE_URL="http://${PLANE_PUBLIC_HOST}:6676" \
+    VITE_LIVE_BASE_PATH="/live" \
+    VITE_INTERNAL_API_BASE_URL="http://api:8000"
+RUN pnpm turbo run build --filter=web --filter=admin --filter=space --filter=live --concurrency=3
+
+FROM build AS node-runtime
+WORKDIR /app
+
+FROM h1z6b1vbmrk76n1sai.xuanyuan.run/library/nginx:1.30.8-alpine AS gateway
+COPY deployments/enterprise/nginx.conf /etc/nginx/nginx.conf.template
+COPY --from=build /app/apps/web/build/client /srv/web
+COPY --from=build /app/apps/admin/build/client /srv/admin/god-mode
+CMD ["sh", "-c", "envsubst '${PLANE_S3_BUCKET}' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"]

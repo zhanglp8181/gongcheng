@@ -1,0 +1,220 @@
+x-plane-environment: &plane-environment
+  DEBUG: "0"
+  SECRET_KEY: ${PLANE_SECRET_KEY:?}
+  DATABASE_URL: postgresql://${PLANE_DB_USER:?}:${PLANE_DB_PASSWORD:?}@devdeps-postgres16:5432/${PLANE_DB_NAME:?}
+  REDIS_URL: redis://redis:6379/0
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USER: ${PLANE_MQ_USER:?}
+  RABBITMQ_PASSWORD: ${PLANE_MQ_PASSWORD:?}
+  RABBITMQ_VHOST: plane
+  AWS_REGION: us-east-1
+  AWS_ACCESS_KEY_ID: ${PLANE_S3_ACCESS_KEY:?}
+  AWS_SECRET_ACCESS_KEY: ${PLANE_S3_SECRET_KEY:?}
+  AWS_S3_ENDPOINT_URL: http://devdeps-minio:9000
+  AWS_S3_BUCKET_NAME: ${PLANE_S3_BUCKET:?}
+  USE_MINIO: "1"
+  MINIO_ENDPOINT_SSL: "0"
+  FILE_SIZE_LIMIT: "10485760"
+  WEB_URL: http://${PLANE_PUBLIC_HOST:?}:6676
+  APP_BASE_URL: http://${PLANE_PUBLIC_HOST:?}:6676
+  ADMIN_BASE_URL: http://${PLANE_PUBLIC_HOST:?}:6677
+  ADMIN_BASE_PATH: /god-mode
+  SPACE_BASE_URL: http://${PLANE_PUBLIC_HOST:?}:6678
+  SPACE_BASE_PATH: /spaces
+  LIVE_BASE_URL: http://${PLANE_PUBLIC_HOST:?}:6676
+  LIVE_BASE_PATH: /live
+  LIVE_SERVER_SECRET_KEY: ${PLANE_LIVE_SECRET_KEY:?}
+  PLANE_HERMES_URL: http://hermes:8080
+  PLANE_HERMES_TOKEN: ${PLANE_HERMES_TOKEN:?}
+  CORS_ALLOWED_ORIGINS: http://${PLANE_PUBLIC_HOST:?}:6676,http://${PLANE_PUBLIC_HOST:?}:6677,http://${PLANE_PUBLIC_HOST:?}:6678
+  GUNICORN_WORKERS: "2"
+
+services:
+  redis:
+    image: hzbtkbx5vqtzt01mca.xuanyuan.run/redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [plane]
+
+  rabbitmq:
+    image: hzbtkbx5vqtzt01mca.xuanyuan.run/rabbitmq:3.13.6-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${PLANE_MQ_USER:?}
+      RABBITMQ_DEFAULT_PASS: ${PLANE_MQ_PASSWORD:?}
+      RABBITMQ_DEFAULT_VHOST: plane
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    networks: [plane]
+
+  migrator:
+    image: plane-enterprise-api:local
+    build:
+      context: ../..
+      dockerfile: deployments/enterprise/Dockerfile.api
+    command: ["./bin/docker-entrypoint-migrator.sh"]
+    environment: *plane-environment
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [plane, postgres, storage]
+    restart: "no"
+
+  api:
+    image: plane-enterprise-api:local
+    build:
+      context: ../..
+      dockerfile: deployments/enterprise/Dockerfile.api
+    command: ["./bin/docker-entrypoint-api.sh"]
+    environment: *plane-environment
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 18
+      start_period: 30s
+    restart: unless-stopped
+    networks: [plane, postgres, storage]
+
+  worker:
+    image: plane-enterprise-api:local
+    command: ["/bin/sh", "-c", "python manage.py wait_for_db && python manage.py wait_for_migrations && exec celery -A plane worker -l info --concurrency=2"]
+    environment: *plane-environment
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [plane, postgres, storage]
+
+  requirements-worker:
+    image: plane-enterprise-api:local
+    command: ["/bin/sh", "-c", "python manage.py wait_for_db && python manage.py wait_for_migrations && exec celery -A plane worker -Q requirements -l info --concurrency=1"]
+    environment: *plane-environment
+    depends_on:
+      api:
+        condition: service_healthy
+      hermes:
+        condition: service_started
+    restart: unless-stopped
+    networks: [plane, postgres, storage]
+
+  hermes:
+    image: hzbtkbx5vqtzt01mca.xuanyuan.run/python:3.14.7-slim
+    working_dir: /opt/plane-hermes
+    command: ["python", "service.py"]
+    user: "${PLANE_HERMES_UID:-1000}:${PLANE_HERMES_GID:-1000}"
+    environment:
+      PLANE_HERMES_TOKEN: ${PLANE_HERMES_TOKEN:?}
+      PLANE_HERMES_CODE_VERSION: ${PLANE_HERMES_CODE_VERSION:-unknown}
+      PYTHONPATH: /opt/hermes-source:/opt/hermes-site
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./hermes:/opt/plane-hermes:ro
+      - ../../.plane-hermes-runtime/source:/opt/hermes-source:ro
+      - ../../.plane-hermes-runtime/site-packages:/opt/hermes-site:ro
+      - ../../.plane-hermes-data:/data
+    restart: unless-stopped
+    networks: [plane]
+
+  beat-worker:
+    image: plane-enterprise-api:local
+    command: ["./bin/docker-entrypoint-beat.sh"]
+    environment: *plane-environment
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [plane, postgres, storage]
+
+  live:
+    image: plane-enterprise-frontend:local
+    build:
+      context: ../..
+      dockerfile: deployments/enterprise/Dockerfile.frontend
+      target: node-runtime
+      args:
+        PLANE_PUBLIC_HOST: ${PLANE_PUBLIC_HOST:?}
+    working_dir: /app/apps/live
+    command: ["node", "."]
+    environment:
+      PORT: "3000"
+      API_BASE_URL: http://api:8000
+      LIVE_BASE_PATH: /live
+      LIVE_SERVER_SECRET_KEY: ${PLANE_LIVE_SECRET_KEY:?}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ALLOWED_ORIGINS: http://${PLANE_PUBLIC_HOST:?}:6676,http://${PLANE_PUBLIC_HOST:?}:6677,http://${PLANE_PUBLIC_HOST:?}:6678
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [plane]
+
+  space:
+    image: plane-enterprise-frontend:local
+    working_dir: /app/apps/space
+    command: ["./node_modules/.bin/react-router-serve", "./build/server/index.js"]
+    environment:
+      PORT: "3000"
+      NODE_ENV: production
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [plane]
+
+  gateway:
+    image: plane-enterprise-gateway:nginx-1.30.8
+    build:
+      context: ../..
+      dockerfile: deployments/enterprise/Dockerfile.frontend
+      target: gateway
+      args:
+        PLANE_PUBLIC_HOST: ${PLANE_PUBLIC_HOST:?}
+    environment:
+      PLANE_S3_BUCKET: ${PLANE_S3_BUCKET:?}
+    ports:
+      - "6676:8080"
+      - "6677:8081"
+      - "6678:8082"
+    depends_on:
+      api:
+        condition: service_healthy
+      live:
+        condition: service_started
+      space:
+        condition: service_started
+    restart: unless-stopped
+    networks: [plane, storage]
+
+volumes:
+  redis-data:
+  rabbitmq-data:
+
+networks:
+  plane:
+  postgres:
+    external: true
+    name: postgres-network
+  storage:
+    external: true
+    name: minio-network

@@ -1,0 +1,9 @@
+.module-tone-surface {
+  background-color: var(--module-surface);
+  border-color: var(--module-border);
+}
+
+[data-theme*="dark"] .module-tone-surface {
+  background-color: var(--background-color-layer-1);
+  border-inline-start-width: 3px;
+}

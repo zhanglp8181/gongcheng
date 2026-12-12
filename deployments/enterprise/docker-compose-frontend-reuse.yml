@@ -1,0 +1,11 @@
+services:
+  live:
+    build:
+      dockerfile: deployments/enterprise/Dockerfile.frontend.reuse
+      args:
+        PLANE_FRONTEND_BASE_IMAGE: ${PLANE_FRONTEND_BASE_IMAGE:?}
+  gateway:
+    build:
+      dockerfile: deployments/enterprise/Dockerfile.frontend.reuse
+      args:
+        PLANE_FRONTEND_BASE_IMAGE: ${PLANE_FRONTEND_BASE_IMAGE:?}
