@@ -64,14 +64,14 @@ export default function DocumentDrawer({ version, base, onClose }: Props) {
   const [error, setError] = useState(false);
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeButton.current?.focus();
+    closeButton.current?.focus({ preventScroll: true });
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKey);
     return () => {
       window.removeEventListener("keydown", handleKey);
-      previous?.focus();
+      previous?.focus({ preventScroll: true });
     };
   }, [onClose]);
   useEffect(() => {

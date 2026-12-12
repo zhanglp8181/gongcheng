@@ -92,6 +92,53 @@ def confirm_data(workflow):
 
 @pytest.mark.contract
 @pytest.mark.django_db
+def test_requirement_search_and_cursor_cover_more_than_200_without_cross_project_results(
+    session_client, workspace, workflow, create_user
+):
+    project, _, _, _, _, _ = workflow
+    rows = [
+        Requirement(
+            project=project,
+            workspace=workspace,
+            created_by=create_user,
+            title="Oldest unique search target" if index == 0 else f"Requirement {index:03d}",
+        )
+        for index in range(201)
+    ]
+    Requirement.objects.bulk_create(rows)
+    other = Project.objects.create(name="Other", identifier="OTHER", workspace=workspace)
+    Requirement.objects.create(
+        project=other,
+        workspace=workspace,
+        created_by=create_user,
+        title="Oldest unique search target from another project",
+    )
+    url = f"/api/workspaces/{workspace.slug}/projects/{project.id}/requirements/"
+
+    seen = []
+    cursor = None
+    while True:
+        query = {"limit": 50}
+        if cursor:
+            query["cursor"] = cursor
+        response = session_client.get(url, query)
+        assert response.status_code == 200
+        assert response.data["total"] == 202
+        seen.extend(item["id"] for item in response.data["items"])
+        cursor = response.data["next_cursor"]
+        if not cursor:
+            break
+    assert len(seen) == len(set(seen)) == 202
+    assert str(rows[0].id) in seen
+
+    search = session_client.get(url, {"limit": 50, "search": "Oldest unique search target"})
+    assert search.status_code == 200
+    assert search.data["total"] == 1
+    assert [item["id"] for item in search.data["items"]] == [str(rows[0].id)]
+
+
+@pytest.mark.contract
+@pytest.mark.django_db
 def test_workflow_roles_are_project_scoped_editable_and_audited(session_client, workspace, workflow, create_user):
     project, _, _, _, _, _ = workflow
     release_owner = User.objects.create(email="release@example.test", username="release")
