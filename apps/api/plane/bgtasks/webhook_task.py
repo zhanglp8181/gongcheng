@@ -198,8 +198,8 @@ def send_webhook_deactivation_email(webhook_id: str, receiver_id: str, current_s
         webhook = Webhook.objects.get(pk=webhook_id)
 
         # Get the webhook payload
-        subject = "Webhook Deactivated"
-        message = f"Webhook {webhook.url} has been deactivated due to failed requests."
+        subject = "共程 Webhook 已停用"
+        message = f"Webhook {webhook.url} 因请求失败已停用。"
 
         # Send the mail
         context = {

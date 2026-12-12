@@ -114,8 +114,8 @@ class EmailCredentialCheckEndpoint(BaseAPIView):
             use_ssl=EMAIL_USE_SSL == "1",
         )
         # Prepare email details
-        subject = "Email Notification from Plane"
-        message = "This is a sample email notification sent from Plane application."
+        subject = "共程邮件配置测试"
+        message = "这是一封共程测试邮件，用于确认邮件配置是否正常。"
         # Send the email
         try:
             msg = EmailMultiAlternatives(

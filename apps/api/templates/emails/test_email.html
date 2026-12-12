@@ -1,6 +1,3 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
-<html>
-    <p>This is a test email sent to verify if email configuration is working as expected in your Plane instance.</p>
-
-<p>Regards,</br> Team Plane </p>
-</html>
+{% extends "emails/gongcheng_base.html" %}
+{% block title %}邮件配置测试 · 共程{% endblock %}
+{% block content %}<h2>邮件配置测试</h2><p>这是一封共程测试邮件，用于确认邮件配置是否正常。</p>{% endblock %}
