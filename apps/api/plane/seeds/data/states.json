@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": "Backlog",
+    "name": "待梳理",
     "color": "#A3A3A3",
     "sequence": 15000,
     "group": "backlog",
@@ -10,7 +10,7 @@
   },
   {
     "id": 2,
-    "name": "Todo",
+    "name": "待开始",
     "color": "#3A3A3A",
     "sequence": 25000,
     "group": "unstarted",
@@ -19,7 +19,7 @@
   },
   {
     "id": 3,
-    "name": "In Progress",
+    "name": "进行中",
     "color": "#F59E0B",
     "sequence": 35000,
     "group": "started",
@@ -28,7 +28,7 @@
   },
   {
     "id": 4,
-    "name": "Done",
+    "name": "已完成",
     "color": "#16A34A",
     "sequence": 45000,
     "group": "completed",
@@ -37,7 +37,7 @@
   },
   {
     "id": 5,
-    "name": "Cancelled",
+    "name": "已取消",
     "color": "#EF4444",
     "sequence": 55000,
     "group": "cancelled",
