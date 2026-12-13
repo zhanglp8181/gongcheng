@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "偏好设置",
-      "description": "按照您的工作方式自定义您的应用体验"
+      "description": "按照您的工作方式自定义您的应用体验",
+      "week_start_description": "设置日历中每周显示的第一天。"
     },
     "notifications": {
       "heading": "邮件通知",

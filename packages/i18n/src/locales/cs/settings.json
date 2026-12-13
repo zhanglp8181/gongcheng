@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Předvolby",
-      "description": "Přizpůsobte si prostředí aplikace podle toho, jak pracujete"
+      "description": "Přizpůsobte si prostředí aplikace podle toho, jak pracujete",
+      "week_start_description": "Určuje první den zobrazovaný v kalendářích."
     },
     "notifications": {
       "heading": "E-mailová oznámení",

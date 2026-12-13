@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Preferensi",
-      "description": "Sesuaikan pengalaman aplikasi Anda dengan cara kerja Anda"
+      "description": "Sesuaikan pengalaman aplikasi Anda dengan cara kerja Anda",
+      "week_start_description": "Menentukan hari pertama yang ditampilkan pada kalender."
     },
     "notifications": {
       "heading": "Notifikasi email",

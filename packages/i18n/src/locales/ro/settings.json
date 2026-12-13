@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Preferințe",
-      "description": "Personalizează experiența aplicației așa cum lucrezi"
+      "description": "Personalizează experiența aplicației așa cum lucrezi",
+      "week_start_description": "Stabilește prima zi afișată în calendare."
     },
     "notifications": {
       "heading": "Notificări prin e-mail",

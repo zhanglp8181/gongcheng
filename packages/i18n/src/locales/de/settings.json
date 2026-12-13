@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Einstellungen",
-      "description": "Passen Sie Ihre App-Erfahrung an Ihre Arbeitsweise an"
+      "description": "Passen Sie Ihre App-Erfahrung an Ihre Arbeitsweise an",
+      "week_start_description": "Legt den ersten Tag fest, der in Kalendern angezeigt wird."
     },
     "notifications": {
       "heading": "E-Mail-Benachrichtigungen",

@@ -9,24 +9,31 @@ import { observer } from "mobx-react";
 import { SelectField } from "@makeplane/propel/components/select-field";
 import { START_OF_THE_WEEK_OPTIONS } from "@plane/constants";
 import { setToast } from "@plane/blocks/toast";
+import { useTranslation } from "@plane/i18n";
 import type { EStartOfTheWeek } from "@plane/types";
 // components
 import { SettingsControlItem } from "@/components/settings/control-item";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+import { formatWeekday } from "./week-format";
 
 export const StartOfWeekPreference = observer(function StartOfWeekPreference(props: {
   option: { title: string; description: string };
 }) {
   // hooks
   const { data: userProfile, updateUserProfile } = useUserProfile();
+  const { t, currentLocale } = useTranslation();
 
   const handleStartOfWeekChange = async (val: EStartOfTheWeek) => {
     try {
       await updateUserProfile({ start_of_the_week: val });
-      setToast({ type: "success", title: "Success", message: "First day of the week updated successfully" });
+      setToast({
+        type: "success",
+        title: t("success"),
+        message: t("power_k.preferences_actions.toast.generic.success"),
+      });
     } catch (_error) {
-      setToast({ type: "error", title: "Update failed", message: "Please try again later." });
+      setToast({ type: "error", title: t("error"), message: t("power_k.preferences_actions.toast.generic.error") });
     }
   };
 
@@ -39,7 +46,10 @@ export const StartOfWeekPreference = observer(function StartOfWeekPreference(pro
           aria-label={props.option.title}
           size="md"
           width="fit"
-          options={START_OF_THE_WEEK_OPTIONS}
+          options={START_OF_THE_WEEK_OPTIONS.map((option) => ({
+            value: option.value,
+            label: formatWeekday(option.value, currentLocale),
+          }))}
           value={userProfile.start_of_the_week}
           onValueChange={(value) => {
             if (value !== null) void handleStartOfWeekChange(value);

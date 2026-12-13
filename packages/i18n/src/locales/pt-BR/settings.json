@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Preferências",
-      "description": "Personalize sua experiência no aplicativo do jeito que você trabalha"
+      "description": "Personalize sua experiência no aplicativo do jeito que você trabalha",
+      "week_start_description": "Define o primeiro dia exibido nos calendários."
     },
     "notifications": {
       "heading": "Notificações por e-mail",

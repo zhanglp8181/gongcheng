@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "環境設定",
-      "description": "あなたの働き方に合わせてアプリの体験をカスタマイズします"
+      "description": "あなたの働き方に合わせてアプリの体験をカスタマイズします",
+      "week_start_description": "カレンダーに表示する週の最初の曜日を設定します。"
     },
     "notifications": {
       "heading": "メール通知",

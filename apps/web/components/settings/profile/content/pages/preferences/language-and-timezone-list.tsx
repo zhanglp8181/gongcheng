@@ -32,14 +32,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateCurrentUser({ user_timezone: value });
         setToast({
-          title: "Success!",
-          message: "Timezone updated successfully",
+          title: t("success"),
+          message: t("power_k.preferences_actions.toast.timezone.success"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update timezone",
+          title: t("error"),
+          message: t("power_k.preferences_actions.toast.timezone.error"),
           type: "error",
         });
       }
@@ -49,14 +49,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
       try {
         await updateUserProfile({ language: value });
         setToast({
-          title: "Success!",
-          message: "Language updated successfully",
+          title: t("success"),
+          message: t("power_k.preferences_actions.toast.generic.success"),
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error!",
-          message: "Failed to update language",
+          title: t("error"),
+          message: t("power_k.preferences_actions.toast.generic.error"),
           type: "error",
         });
       }
@@ -69,7 +69,7 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
           description={t("timezone_setting")}
           control={
             <TimezoneSelect
-              value={user?.user_timezone || "Asia/Kolkata"}
+              value={user?.user_timezone || "UTC"}
               onChange={handleTimezoneChange}
               label={t("timezone")}
               size="md"
@@ -91,14 +91,14 @@ export const ProfileSettingsLanguageAndTimezonePreferencesList = observer(
               onValueChange={(value) => {
                 if (value !== null) void handleLanguageChange(value);
               }}
-              placeholder="Select a language"
+              placeholder={t("common.select")}
             />
           }
         />
         <StartOfWeekPreference
           option={{
-            title: "First day of the week",
-            description: "This will change how all calendars in your app look.",
+            title: t("power_k.preferences_actions.update_start_of_week"),
+            description: t("account_settings.preferences.week_start_description"),
           }}
         />
       </div>

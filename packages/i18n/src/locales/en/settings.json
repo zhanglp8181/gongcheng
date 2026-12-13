@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Preferences",
-      "description": "Customize your app experience the way you work"
+      "description": "Customize your app experience the way you work",
+      "week_start_description": "Controls the first day shown on calendars."
     },
     "notifications": {
       "heading": "Email notifications",

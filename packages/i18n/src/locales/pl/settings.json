@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Preferencje",
-      "description": "Dostosuj sposób korzystania z aplikacji do swojego stylu pracy"
+      "description": "Dostosuj sposób korzystania z aplikacji do swojego stylu pracy",
+      "week_start_description": "Określa pierwszy dzień wyświetlany w kalendarzach."
     },
     "notifications": {
       "heading": "Powiadomienia e-mail",

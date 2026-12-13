@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "偏好設定",
-      "description": "以您工作的方式自訂您的應用程式體驗"
+      "description": "以您工作的方式自訂您的應用程式體驗",
+      "week_start_description": "設定日曆中每週顯示的第一天。"
     },
     "notifications": {
       "heading": "電子郵件通知",

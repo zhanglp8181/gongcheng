@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Predvoľby",
-      "description": "Prispôsobte si aplikáciu spôsobu, akým pracujete"
+      "description": "Prispôsobte si aplikáciu spôsobu, akým pracujete",
+      "week_start_description": "Určuje prvý deň zobrazovaný v kalendároch."
     },
     "notifications": {
       "heading": "E-mailové oznámenia",

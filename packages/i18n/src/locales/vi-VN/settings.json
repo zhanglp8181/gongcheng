@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Tùy chọn",
-      "description": "Tùy chỉnh trải nghiệm ứng dụng theo cách bạn làm việc"
+      "description": "Tùy chỉnh trải nghiệm ứng dụng theo cách bạn làm việc",
+      "week_start_description": "Đặt ngày đầu tiên được hiển thị trong lịch."
     },
     "notifications": {
       "heading": "Thông báo qua email",

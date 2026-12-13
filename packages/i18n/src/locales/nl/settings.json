@@ -41,7 +41,8 @@
     },
     "preferences": {
       "heading": "Voorkeuren",
-      "description": "Pas je app-ervaring aan zoals jij werkt"
+      "description": "Pas je app-ervaring aan zoals jij werkt",
+      "week_start_description": "Bepaalt de eerste dag die in agenda’s wordt weergegeven."
     },
     "notifications": {
       "heading": "E-mailmeldingen",
