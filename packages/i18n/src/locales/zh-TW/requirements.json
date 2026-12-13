@@ -68,6 +68,7 @@
       "preview_unavailable": "無法預覽此檔案，仍可下載原始檔案。",
       "preview_limit": "文件頁數超過預覽上限。",
       "unsaved_warning": "還有尚未儲存的修改，確定放棄並離開嗎？",
+      "unsaved_action_warning": "還有其他未儲存的修改，繼續操作可能會遺失，確定繼續嗎？",
       "agent_tools": "智能體工具",
       "tool_skills": "技能與參考檔案",
       "tool_source": "授權原始碼快照",

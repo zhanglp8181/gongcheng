@@ -68,6 +68,7 @@
       "preview_unavailable": "Náhled tohoto souboru nelze zobrazit. Stále si můžete stáhnout originál.",
       "preview_limit": "Dokument překračuje limit stránky náhledu.",
       "unsaved_warning": "Máte neuložené změny. Opustit bez uložení?",
+      "unsaved_action_warning": "Máte další neuložené změny. Pokračováním o ně můžete přijít. Chcete pokračovat?",
       "agent_tools": "Nástroje agentů",
       "tool_skills": "Dovednosti a reference",
       "tool_source": "Autorizované zdrojové snímky",

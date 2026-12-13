@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { SUPPORTED_LANGUAGES } from "../../../packages/i18n/src/constants/language";
+import { SUPPORTED_LANGUAGES } from "@plane/i18n";
 import { formatHomeClock, formatHomeGreeting, formatHomeRelativeTime } from "../components/home/time-format";
 
 test("Chinese greetings do not repeat the time of day", () => {

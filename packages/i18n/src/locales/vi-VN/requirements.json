@@ -68,6 +68,7 @@
       "preview_unavailable": "Không thể xem trước tập tin này. Bạn vẫn có thể tải xuống bản gốc.",
       "preview_limit": "Tài liệu vượt quá giới hạn trang xem trước.",
       "unsaved_warning": "Bạn có những thay đổi chưa được lưu. Thoát mà không lưu?",
+      "unsaved_action_warning": "Có các thay đổi khác chưa được lưu. Nếu tiếp tục, bạn có thể mất chúng. Tiếp tục?",
       "agent_tools": "Công cụ đại lý",
       "tool_skills": "Kỹ năng và tài liệu tham khảo",
       "tool_source": "Ảnh chụp nhanh nguồn được ủy quyền",

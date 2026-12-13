@@ -68,6 +68,7 @@
       "preview_unavailable": "Este arquivo não pode ser visualizado. Você ainda pode baixar o original.",
       "preview_limit": "O documento excede o limite de páginas de visualização.",
       "unsaved_warning": "Você tem alterações não salvas. Sair sem salvar?",
+      "unsaved_action_warning": "Há outras alterações não salvas. Se continuar, você poderá perdê-las. Deseja continuar?",
       "agent_tools": "Ferramentas de agente",
       "tool_skills": "Habilidades e referências",
       "tool_source": "Instantâneos de origem autorizados",

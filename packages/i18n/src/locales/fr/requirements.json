@@ -68,6 +68,7 @@
       "preview_unavailable": "Ce fichier ne peut pas être prévisualisé. Vous pouvez toujours télécharger l'original.",
       "preview_limit": "Le document dépasse la limite de pages d'aperçu.",
       "unsaved_warning": "Vous avez des modifications non enregistrées. Partir sans économiser ?",
+      "unsaved_action_warning": "D’autres modifications ne sont pas enregistrées. Elles risquent d’être perdues si vous continuez. Continuer ?",
       "agent_tools": "Outils d'agent",
       "tool_skills": "Compétences et références",
       "tool_source": "Instantanés sources autorisés",

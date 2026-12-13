@@ -4,13 +4,17 @@
  * See the LICENSE file for details.
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { v4 as uuid } from "uuid";
 import { useTranslation } from "@plane/i18n";
 import type { TProjectMembership } from "@plane/types";
 import { useMember } from "@/hooks/store/use-member";
 import { useUser } from "@/hooks/store/user";
 import { CLARIFICATIONS_PER_PAGE, paginateClarifications } from "@/components/requirements/clarification-pagination";
+import {
+  clarificationDraftStatus,
+  wouldDiscardOtherClarificationDrafts,
+} from "@/components/requirements/clarification-draft";
 import { errorLabel, requestErrorCode } from "@/components/requirements/error-label";
 import {
   requirementService,
@@ -33,6 +37,9 @@ type Props = {
   members: TProjectMembership[];
   clarifications: TClarificationList;
   refresh: () => Promise<unknown>;
+  onDirty: (id: string, dirty: boolean) => void;
+  dirtyIds: ReadonlySet<string>;
+  hasOtherDrafts: boolean;
 };
 
 export function ClarificationPanel(props: Props) {
@@ -47,19 +54,33 @@ export function ClarificationPanel(props: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const requestIds = useRef(new Map<string, string>());
+  const { onDirty } = props;
+  useEffect(() => {
+    onDirty("new-question", Boolean(question));
+    return () => onDirty("new-question", false);
+  }, [onDirty, question]);
   const memberName = (id: string | null) => {
     if (!id) return "—";
     const user = getUserDetails(id);
     return user?.display_name || user?.email || id;
   };
-  const run = async (key: string, operation: (requestId: string) => Promise<void>) => {
+  const performAction = async (
+    key: string,
+    operation: (requestId: string) => Promise<void>,
+    currentDraft: string,
+    otherDraftsInQuestion = false
+  ) => {
+    if (
+      (props.hasOtherDrafts || otherDraftsInQuestion || Array.from(props.dirtyIds).some((id) => id !== currentDraft)) &&
+      !window.confirm(t("requirements.clarifications.unsaved_action_warning"))
+    )
+      return false;
     setBusy(true);
     setError("");
     const requestId = requestIds.current.get(key) || uuid();
     requestIds.current.set(key, requestId);
     try {
       await operation(requestId);
-      requestIds.current.delete(key);
     } catch (value) {
       setError(requestErrorCode(value, true));
       setBusy(false);
@@ -67,6 +88,7 @@ export function ClarificationPanel(props: Props) {
     }
     try {
       await props.refresh();
+      requestIds.current.delete(key);
     } catch {
       setError("refresh_failed");
     } finally {
@@ -74,17 +96,26 @@ export function ClarificationPanel(props: Props) {
     }
     return true;
   };
-  const action = (item: TClarification, name: string, values: Record<string, unknown>) =>
-    run(JSON.stringify([item.id, item.revision, name, values]), (requestId) =>
-      requirementService.clarificationAction(
-        props.workspaceSlug,
-        props.projectId,
-        props.requirement.id,
-        item,
-        name,
-        requestId,
-        values
-      )
+  const action = (
+    item: TClarification,
+    name: string,
+    values: Record<string, unknown>,
+    otherDraftsInQuestion: boolean
+  ) =>
+    performAction(
+      JSON.stringify([item.id, item.revision, name, values]),
+      (requestId) =>
+        requirementService.clarificationAction(
+          props.workspaceSlug,
+          props.projectId,
+          props.requirement.id,
+          item,
+          name,
+          requestId,
+          values
+        ),
+      item.id,
+      otherDraftsInQuestion
     );
   const visible = props.clarifications.items.filter((item) => {
     if (assigneeFilter && item.assignee_id !== assigneeFilter && item.exception_owner_id !== assigneeFilter)
@@ -123,6 +154,11 @@ export function ClarificationPanel(props: Props) {
             <span className="text-xs rounded-full bg-layer-2 px-2 py-0.5 font-medium text-secondary">{openCount}</span>
           </div>
           <p className="text-sm mt-1 text-secondary">{t("requirements.clarifications.blocked_notice")}</p>
+          {props.dirtyIds.size > 0 && (
+            <p className="text-sm mt-2 text-secondary" role="status">
+              {t("requirements.clarifications.history_unsaved")}
+            </p>
+          )}
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
           <select
@@ -202,14 +238,17 @@ export function ClarificationPanel(props: Props) {
           event.preventDefault();
           const text = question.trim();
           if (!text) return;
-          void run(JSON.stringify(["create", text]), (requestId) =>
-            requirementService.createClarification(
-              props.workspaceSlug,
-              props.projectId,
-              props.requirement.id,
-              text,
-              requestId
-            )
+          void performAction(
+            JSON.stringify(["create", text]),
+            (requestId) =>
+              requirementService.createClarification(
+                props.workspaceSlug,
+                props.projectId,
+                props.requirement.id,
+                text,
+                requestId
+              ),
+            "new-question"
           ).then((ok) => {
             if (ok) setQuestion("");
             return ok;
@@ -279,12 +318,18 @@ function QuestionCard({
   memberName,
   userId,
   action,
+  onDirty,
 }: Props & {
   item: TClarification;
   busy: boolean;
   memberName: (id: string | null) => string;
   userId?: string;
-  action: (item: TClarification, name: string, values: Record<string, unknown>) => Promise<boolean>;
+  action: (
+    item: TClarification,
+    name: string,
+    values: Record<string, unknown>,
+    otherDraftsInQuestion: boolean
+  ) => Promise<boolean>;
 }) {
   const { t } = useTranslation();
   const [reply, setReply] = useState("");
@@ -306,6 +351,35 @@ function QuestionCard({
   const [reason, setReason] = useState("");
   const [owner, setOwner] = useState(item.exception_owner_id || item.assignee_id || "");
   const [deadline, setDeadline] = useState(item.exception_until || "test");
+  const initial = useRef({
+    assignee,
+    participants: [...participants],
+    allFeatures,
+    featureIds: [...featureIds],
+    dueAt,
+    owner,
+    deadline,
+  });
+  const draft = clarificationDraftStatus(initial.current, {
+    assignee,
+    participants,
+    allFeatures,
+    featureIds,
+    dueAt,
+    owner,
+    deadline,
+    reply,
+    decision,
+    noChangeReason,
+    needsChanges,
+    reason,
+  });
+  useEffect(() => {
+    onDirty(item.id, draft.any);
+    return () => onDirty(item.id, false);
+  }, [draft.any, item.id, onDirty]);
+  const submit = (name: string, values: Record<string, unknown>) =>
+    action(item, name, values, wouldDiscardOtherClarificationDrafts(name, draft));
   const proposals = requirement.runs.flatMap((run) => run.proposals);
   const done = closed.has(item.status);
   const canReply =
@@ -402,7 +476,7 @@ function QuestionCard({
           className="mt-3 flex flex-col gap-2 sm:flex-row"
           onSubmit={(event) => {
             event.preventDefault();
-            if (reply.trim()) void action(item, "reply", { content: reply.trim() });
+            if (reply.trim()) void submit("reply", { content: reply.trim() });
           }}
         >
           <input
@@ -485,7 +559,7 @@ function QuestionCard({
             className={`${button} mt-3`}
             disabled={busy || !assignee || (!allFeatures && !featureIds.length)}
             onClick={() =>
-              void action(item, "assign", {
+              void submit("assign", {
                 assignee_id: assignee,
                 participant_ids: participants,
                 applies_to_all: allFeatures,
@@ -544,7 +618,7 @@ function QuestionCard({
             className={`${primary} mt-3`}
             disabled={busy || !decision.trim() || (needsChanges ? !featureIds.length : !noChangeReason.trim())}
             onClick={() =>
-              void action(item, "confirm", {
+              void submit("confirm", {
                 decision: decision.trim(),
                 needs_changes: needsChanges,
                 proposal_ids: featureIds,
@@ -562,7 +636,7 @@ function QuestionCard({
           className={`${button} mt-3`}
           disabled={busy || !item.impacts.length}
           onClick={() =>
-            void action(item, "apply", {
+            void submit("apply", {
               expected_revisions: Object.fromEntries(
                 proposals
                   .filter((proposal) => item.impacts.some((impact) => impact.proposal_id === proposal.id))
@@ -619,7 +693,7 @@ function QuestionCard({
                     className={button}
                     disabled={busy || !reason.trim() || !owner}
                     onClick={() =>
-                      void action(item, "exception", { reason: reason.trim(), owner_id: owner, until: deadline })
+                      void submit("exception", { reason: reason.trim(), owner_id: owner, until: deadline })
                     }
                   >
                     {t("requirements.clarifications.exception")}
@@ -628,7 +702,7 @@ function QuestionCard({
                     type="button"
                     className={button}
                     disabled={busy || !reason.trim()}
-                    onClick={() => void action(item, "not_applicable", { reason: reason.trim() })}
+                    onClick={() => void submit("not_applicable", { reason: reason.trim() })}
                   >
                     {t("requirements.clarifications.not_applicable")}
                   </button>
@@ -637,7 +711,7 @@ function QuestionCard({
                       type="button"
                       className={button}
                       disabled={busy || !reason.trim()}
-                      onClick={() => void action(item, "return", { reason: reason.trim() })}
+                      onClick={() => void submit("return", { reason: reason.trim() })}
                     >
                       {t("requirements.clarifications.return")}
                     </button>
@@ -649,7 +723,7 @@ function QuestionCard({
                   type="button"
                   className={button}
                   disabled={busy || !reason.trim()}
-                  onClick={() => void action(item, "reopen", { reason: reason.trim() })}
+                  onClick={() => void submit("reopen", { reason: reason.trim() })}
                 >
                   {t("requirements.clarifications.reopen")}
                 </button>

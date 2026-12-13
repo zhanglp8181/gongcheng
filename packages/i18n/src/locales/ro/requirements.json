@@ -68,6 +68,7 @@
       "preview_unavailable": "Acest fișier nu poate fi previzualizat. Puteți încă descărca originalul.",
       "preview_limit": "Documentul depășește limita pentru pagina de previzualizare.",
       "unsaved_warning": "Aveți modificări nesalvate. Pleci fără a salva?",
+      "unsaved_action_warning": "Există și alte modificări nesalvate. Dacă continuați, acestea se pot pierde. Continuați?",
       "agent_tools": "Instrumente de agent",
       "tool_skills": "Abilități și referințe",
       "tool_source": "Instantanee surse autorizate",

@@ -68,6 +68,7 @@
       "preview_unavailable": "이 파일은 미리 볼 수 없습니다. 원본을 계속 다운로드할 수 있습니다.",
       "preview_limit": "문서가 미리보기 페이지 제한을 초과했습니다.",
       "unsaved_warning": "저장되지 않은 변경사항이 있습니다. 저장하지 않고 나가시겠습니까?",
+      "unsaved_action_warning": "저장하지 않은 다른 변경 사항이 있습니다. 계속하면 변경 사항이 사라질 수 있습니다. 계속하시겠습니까?",
       "agent_tools": "에이전트 도구",
       "tool_skills": "기술 및 참고자료",
       "tool_source": "승인된 소스 스냅샷",

@@ -68,6 +68,7 @@
       "preview_unavailable": "Für diese Datei kann keine Vorschau angezeigt werden. Sie können das Original weiterhin herunterladen.",
       "preview_limit": "Das Dokument überschreitet die maximale Anzahl an Vorschauseiten.",
       "unsaved_warning": "Sie haben nicht gespeicherte Änderungen. Ohne zu sparen gehen?",
+      "unsaved_action_warning": "Es gibt weitere ungespeicherte Änderungen. Wenn Sie fortfahren, können diese verloren gehen. Möchten Sie fortfahren?",
       "agent_tools": "Agenten-Tools",
       "tool_skills": "Fähigkeiten und Referenzen",
       "tool_source": "Schnappschüsse autorisierter Quellen",

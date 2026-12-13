@@ -68,6 +68,7 @@
       "preview_unavailable": "Impossibile visualizzare l'anteprima di questo file. Puoi ancora scaricare l'originale.",
       "preview_limit": "Il documento supera il limite di pagine di anteprima.",
       "unsaved_warning": "Sono presenti modifiche non salvate. Uscire senza salvare?",
+      "unsaved_action_warning": "Ci sono altre modifiche non salvate. Continuando potrebbero andare perse. Vuoi continuare?",
       "agent_tools": "Strumenti dell'agente",
       "tool_skills": "Competenze e referenze",
       "tool_source": "Istantanee di origine autorizzate",

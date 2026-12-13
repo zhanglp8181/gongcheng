@@ -68,6 +68,7 @@
       "preview_unavailable": "File ini tidak dapat dipratinjau. Anda masih dapat mengunduh yang asli.",
       "preview_limit": "Dokumen melebihi batas halaman pratinjau.",
       "unsaved_warning": "Anda memiliki perubahan yang belum disimpan. Pergi tanpa menyimpan?",
+      "unsaved_action_warning": "Ada perubahan lain yang belum disimpan. Melanjutkan dapat menghilangkannya. Lanjutkan?",
       "agent_tools": "Alat agen",
       "tool_skills": "Keterampilan dan referensi",
       "tool_source": "Snapshot sumber resmi",

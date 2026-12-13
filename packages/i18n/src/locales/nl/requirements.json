@@ -68,6 +68,7 @@
       "preview_unavailable": "Er kan geen voorbeeld van dit bestand worden bekeken. Je kunt het origineel nog steeds downloaden.",
       "preview_limit": "Het document overschrijdt de limiet voor de voorbeeldpagina.",
       "unsaved_warning": "U heeft niet-opgeslagen wijzigingen. Vertrekken zonder te sparen?",
+      "unsaved_action_warning": "Er zijn andere niet-opgeslagen wijzigingen. Als u doorgaat, kunnen deze verloren gaan. Doorgaan?",
       "agent_tools": "Hulpmiddelen voor agenten",
       "tool_skills": "Vaardigheden en referenties",
       "tool_source": "Geautoriseerde bronmomentopnamen",

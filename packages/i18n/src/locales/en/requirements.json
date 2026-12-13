@@ -68,6 +68,7 @@
       "preview_unavailable": "This file cannot be previewed. You can still download the original.",
       "preview_limit": "The document exceeds the preview page limit.",
       "unsaved_warning": "You have unsaved changes. Leave without saving?",
+      "unsaved_action_warning": "Other edits are not saved. Continuing may discard them. Continue?",
       "agent_tools": "Agent tools",
       "tool_skills": "Skills and references",
       "tool_source": "Authorized source snapshots",

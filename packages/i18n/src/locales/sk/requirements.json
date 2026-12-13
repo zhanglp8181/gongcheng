@@ -68,6 +68,7 @@
       "preview_unavailable": "Tento súbor nie je možné zobraziť. Stále si môžete stiahnuť originál.",
       "preview_limit": "Dokument prekračuje limit strán ukážky.",
       "unsaved_warning": "Máte neuložené zmeny. Odísť bez uloženia?",
+      "unsaved_action_warning": "Máte ďalšie neuložené zmeny. Pokračovaním o ne môžete prísť. Chcete pokračovať?",
       "agent_tools": "Nástroje agentov",
       "tool_skills": "Zručnosti a referencie",
       "tool_source": "Autorizované zdrojové snímky",

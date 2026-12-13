@@ -68,6 +68,7 @@
       "preview_unavailable": "No se puede obtener una vista previa de este archivo. Aún puedes descargar el original.",
       "preview_limit": "El documento excede el límite de páginas de vista previa.",
       "unsaved_warning": "Tienes cambios sin guardar. ¿Salir sin ahorrar?",
+      "unsaved_action_warning": "Hay otros cambios sin guardar. Si continúas, podrías perderlos. ¿Quieres continuar?",
       "agent_tools": "Herramientas del agente",
       "tool_skills": "Habilidades y referencias.",
       "tool_source": "Instantáneas de origen autorizado",

@@ -68,6 +68,7 @@
       "preview_unavailable": "无法预览此文件，仍可下载原文件。",
       "preview_limit": "文档页数超过预览上限。",
       "unsaved_warning": "还有未保存的修改，确定放弃并离开吗？",
+      "unsaved_action_warning": "还有其他未保存的修改，继续操作可能丢失，确定继续吗？",
       "agent_tools": "智能体工具",
       "tool_skills": "技能与参考文件",
       "tool_source": "授权源码快照",

@@ -68,6 +68,7 @@
       "preview_unavailable": "Nie można wyświetlić podglądu tego pliku. Nadal możesz pobrać oryginał.",
       "preview_limit": "Dokument przekracza limit stron podglądu.",
       "unsaved_warning": "Masz niezapisane zmiany. Wyjść bez zapisywania?",
+      "unsaved_action_warning": "Istnieją inne niezapisane zmiany. Kontynuowanie może spowodować ich utratę. Czy chcesz kontynuować?",
       "agent_tools": "Narzędzia agenta",
       "tool_skills": "Umiejętności i referencje",
       "tool_source": "Autoryzowane migawki źródłowe",

@@ -482,10 +482,12 @@ function RequirementPage() {
   const isAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT, workspaceSlug, projectId);
   const [selected, setSelected] = useState<string | undefined>(searchParams.get("requirement") || undefined);
   const [dirtyIds, setDirtyIds] = useState<Set<string>>(() => new Set());
+  const [dirtyClarificationIds, setDirtyClarificationIds] = useState<Set<string>>(() => new Set());
+  const hasUnsavedChanges = dirtyIds.size > 0 || dirtyClarificationIds.size > 0;
   const blocker = useBlocker(
     useCallback<BlockerFunction>(
-      ({ currentLocation, nextLocation }) => dirtyIds.size > 0 && currentLocation.pathname !== nextLocation.pathname,
-      [dirtyIds]
+      ({ currentLocation, nextLocation }) => hasUnsavedChanges && currentLocation.pathname !== nextLocation.pathname,
+      [hasUnsavedChanges]
     )
   );
   useEffect(() => {
@@ -495,6 +497,15 @@ function RequirementPage() {
   }, [blocker, t]);
   const markDirty = useCallback((id: string, dirty: boolean) => {
     setDirtyIds((previous) => {
+      if (previous.has(id) === dirty) return previous;
+      const next = new Set(previous);
+      if (dirty) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }, []);
+  const markClarificationDirty = useCallback((id: string, dirty: boolean) => {
+    setDirtyClarificationIds((previous) => {
       if (previous.has(id) === dirty) return previous;
       const next = new Set(previous);
       if (dirty) next.add(id);
@@ -622,16 +633,17 @@ function RequirementPage() {
     if (!selected && requirements.length) setSelected(requirements[0].id);
   }, [requirements, selected]);
   useEffect(() => {
-    if (!dirtyIds.size) return;
+    if (!hasUnsavedChanges) return;
     const warn = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
     };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [dirtyIds]);
+  }, [hasUnsavedChanges]);
   const selectRequirement = (id: string) => {
-    if (id !== selected && dirtyIds.size && !window.confirm(t("requirements.clarifications.unsaved_warning"))) return;
+    if (id !== selected && hasUnsavedChanges && !window.confirm(t("requirements.clarifications.unsaved_warning")))
+      return;
     setSelected(id);
     const updated = new URLSearchParams(searchParams);
     updated.set("requirement", id);
@@ -681,6 +693,12 @@ function RequirementPage() {
   ]);
   const act = useCallback(
     async (operation: () => Promise<void>, options?: { readOnly?: boolean }) => {
+      if (
+        !options?.readOnly &&
+        dirtyClarificationIds.size > 0 &&
+        !window.confirm(t("requirements.clarifications.unsaved_action_warning"))
+      )
+        return;
       setBusy(true);
       setError("");
       try {
@@ -703,7 +721,7 @@ function RequirementPage() {
         setBusy(false);
       }
     },
-    [mutateClarifications, refreshData]
+    [dirtyClarificationIds, mutateClarifications, refreshData, t]
   );
   const proposals = requirement?.runs.flatMap((run) => run.proposals.filter((item) => item.issue_id)) ?? [];
   const testTasks = requirement?.records.filter((item) => item.kind === "test_task" && item.issue_id) ?? [];
@@ -814,7 +832,7 @@ function RequirementPage() {
               className="space-y-2"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (dirtyIds.size && !window.confirm(t("requirements.clarifications.unsaved_warning"))) return;
+                if (hasUnsavedChanges && !window.confirm(t("requirements.clarifications.unsaved_warning"))) return;
                 void act(async () => {
                   const created = await requirementService.create(workspaceSlug, projectId, title);
                   setTitle("");
@@ -1042,12 +1060,16 @@ function RequirementPage() {
                 </section>
                 {clarificationData && (
                   <ClarificationPanel
+                    key={requirement.id}
                     workspaceSlug={workspaceSlug}
                     projectId={projectId}
                     requirement={requirement}
                     members={members}
                     clarifications={clarificationData}
                     refresh={refreshData}
+                    onDirty={markClarificationDirty}
+                    dirtyIds={dirtyClarificationIds}
+                    hasOtherDrafts={dirtyIds.size > 0}
                   />
                 )}
                 {requirement.runs.some((run) => run.confirmed_at) && (
@@ -1100,6 +1122,7 @@ function RequirementPage() {
                           className={primaryClass}
                           disabled={
                             busy ||
+                            dirtyClarificationIds.size > 0 ||
                             !clarificationData ||
                             !clarificationData.can_review ||
                             Boolean(clarificationError) ||

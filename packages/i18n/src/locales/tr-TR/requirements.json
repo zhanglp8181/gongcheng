@@ -68,6 +68,7 @@
       "preview_unavailable": "Bu dosya önizlenemez. Hala orijinali indirebilirsiniz.",
       "preview_limit": "Belge önizleme sayfası sınırını aşıyor.",
       "unsaved_warning": "Kaydedilmemiş değişiklikleriniz var. Kaydetmeden ayrılmak mı istiyorsunuz?",
+      "unsaved_action_warning": "Kaydedilmemiş başka değişiklikler var. Devam ederseniz bunlar kaybolabilir. Devam edilsin mi?",
       "agent_tools": "Aracı araçları",
       "tool_skills": "Beceriler ve referanslar",
       "tool_source": "Yetkili kaynak anlık görüntüleri",
