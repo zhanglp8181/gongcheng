@@ -10,6 +10,7 @@ import { useParams } from "react-router";
 // plane imports
 import { List } from "@makeplane/propel/components/list";
 import {
+  EUserPermissions,
   EUserPermissionsLevel,
   GROUPED_PROJECT_SETTINGS,
   PROJECT_SETTINGS_CATEGORIES,
@@ -77,6 +78,22 @@ export const ProjectSettingsSidebarItemCategories = observer(function ProjectSet
           </div>
         );
       })}
+      {allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.PROJECT, workspaceSlug, projectId) && (
+        <div className="shrink-0 py-3">
+          <List gap="px" role="toolbar" aria-label={t("requirements.agent")}>
+            <SettingsSidebarItem
+              as="link"
+              href={`/${workspaceSlug}/settings/projects/${projectId}/agent/`}
+              isActive={
+                pathname === `/${workspaceSlug}/settings/projects/${projectId}/agent/` ||
+                pathname === `/${workspaceSlug}/settings/projects/${projectId}/agent`
+              }
+              icon={PROJECT_SETTINGS_ICONS.general}
+              label={t("requirements.agent")}
+            />
+          </List>
+        </div>
+      )}
     </div>
   );
 });

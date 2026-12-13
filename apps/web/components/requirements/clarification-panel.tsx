@@ -10,6 +10,7 @@ import { useTranslation } from "@plane/i18n";
 import type { TProjectMembership } from "@plane/types";
 import { useMember } from "@/hooks/store/use-member";
 import { useUser } from "@/hooks/store/user";
+import { CLARIFICATIONS_PER_PAGE, paginateClarifications } from "@/components/requirements/clarification-pagination";
 import { errorLabel, requestErrorCode } from "@/components/requirements/error-label";
 import {
   requirementService,
@@ -42,6 +43,7 @@ export function ClarificationPanel(props: Props) {
   const [filter, setFilter] = useState("all");
   const [assigneeFilter, setAssigneeFilter] = useState("");
   const [featureFilter, setFeatureFilter] = useState("");
+  const [page, setPage] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const requestIds = useRef(new Map<string, string>());
@@ -104,13 +106,15 @@ export function ClarificationPanel(props: Props) {
     return true;
   });
   const openCount = props.clarifications.items.filter((item) => !closed.has(item.status)).length;
+  const { currentPage, pageCount, items: pageItems } = paginateClarifications(visible, page);
+  const pageIds = new Set(pageItems.map((item) => item.id));
 
   return (
     <section
       className="shadow-sm rounded-xl border border-subtle bg-layer-1 p-4 sm:p-5"
       aria-labelledby="clarifications-title"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="space-y-4">
         <div>
           <div className="flex items-center gap-2">
             <h3 id="clarifications-title" className="text-base font-semibold">
@@ -120,12 +124,15 @@ export function ClarificationPanel(props: Props) {
           </div>
           <p className="text-sm mt-1 text-secondary">{t("requirements.clarifications.blocked_notice")}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid gap-2 sm:grid-cols-3">
           <select
             className={field}
             aria-label={t("common.status")}
             value={filter}
-            onChange={(event) => setFilter(event.target.value)}
+            onChange={(event) => {
+              setFilter(event.target.value);
+              setPage(1);
+            }}
           >
             <option value="all">{t("common.all")}</option>
             <option value="open">{t("requirements.states.queued")}</option>
@@ -141,7 +148,10 @@ export function ClarificationPanel(props: Props) {
             className={field}
             aria-label={t("assignee")}
             value={assigneeFilter}
-            onChange={(event) => setAssigneeFilter(event.target.value)}
+            onChange={(event) => {
+              setAssigneeFilter(event.target.value);
+              setPage(1);
+            }}
           >
             <option value="">
               {t("assignee")} · {t("common.all")}
@@ -158,7 +168,10 @@ export function ClarificationPanel(props: Props) {
             className={field}
             aria-label={t("requirements.clarifications.feature_scope")}
             value={featureFilter}
-            onChange={(event) => setFeatureFilter(event.target.value)}
+            onChange={(event) => {
+              setFeatureFilter(event.target.value);
+              setPage(1);
+            }}
           >
             <option value="">
               {t("requirements.clarifications.feature_scope")} · {t("common.all")}
@@ -204,27 +217,28 @@ export function ClarificationPanel(props: Props) {
         }}
       >
         <input
-          className={field}
+          className={`${field} min-w-0 flex-1`}
           aria-label={t("requirements.clarifications.create_question")}
           placeholder={t("requirements.clarifications.create_question")}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
         />
-        <button className={primary} disabled={busy || !question.trim()}>
+        <button className={`${primary} shrink-0 whitespace-nowrap sm:min-w-20`} disabled={busy || !question.trim()}>
           {t("add")}
         </button>
       </form>
       <div className="mt-4 space-y-3">
-        {visible.map((item) => (
-          <QuestionCard
-            key={`${item.id}:${item.revision}`}
-            item={item}
-            {...props}
-            busy={busy}
-            memberName={memberName}
-            userId={currentUser?.id}
-            action={action}
-          />
+        {props.clarifications.items.map((item) => (
+          <div key={`${item.id}:${item.revision}`} hidden={!pageIds.has(item.id)}>
+            <QuestionCard
+              item={item}
+              {...props}
+              busy={busy}
+              memberName={memberName}
+              userId={currentUser?.id}
+              action={action}
+            />
+          </div>
         ))}
         {!visible.length && (
           <p className="text-sm rounded-md bg-layer-2 px-4 py-6 text-center text-tertiary">
@@ -232,6 +246,24 @@ export function ClarificationPanel(props: Props) {
           </p>
         )}
       </div>
+      {visible.length > CLARIFICATIONS_PER_PAGE && (
+        <div className="text-sm mt-4 flex items-center justify-end gap-3 text-secondary">
+          <button type="button" className={button} disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>
+            {t("common.back")}
+          </button>
+          <span aria-live="polite">
+            {currentPage} / {pageCount}
+          </span>
+          <button
+            type="button"
+            className={button}
+            disabled={currentPage >= pageCount}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            {t("common.next")}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
@@ -374,13 +406,13 @@ function QuestionCard({
           }}
         >
           <input
-            className={field}
+            className={`${field} min-w-0 flex-1`}
             aria-label={t("requirements.clarifications.reply_placeholder")}
             placeholder={t("requirements.clarifications.reply_placeholder")}
             value={reply}
             onChange={(event) => setReply(event.target.value)}
           />
-          <button className={button} disabled={busy || !reply.trim()}>
+          <button className={`${button} shrink-0 whitespace-nowrap sm:min-w-20`} disabled={busy || !reply.trim()}>
             {t("common.actions.reply")}
           </button>
         </form>
