@@ -1128,6 +1128,11 @@ function RequirementPage() {
                         </button>
                       )}
                     </div>
+                    {run.proposals.some((proposal) => dirtyIds.has(proposal.id)) && (
+                      <p role="status" className="text-sm rounded-md bg-layer-2 px-3 py-2 text-secondary">
+                        {t("requirements.clarifications.history_unsaved")}
+                      </p>
+                    )}
                     {run.runtime_info?.limits && (
                       <p className="text-xs text-tertiary">
                         {t("requirements.clarifications.agent_iterations")} {run.runtime_info.limits.max_iterations} ·{" "}
@@ -1232,6 +1237,11 @@ function RequirementPage() {
                                 style={{ backgroundColor: tone.badge, color: tone.text }}
                               >
                                 {module.name} · {lead?.display_name || lead?.email || module.lead_id || "—"}
+                              </span>
+                            )}
+                            {dirtyIds.has(proposal.id) && (
+                              <span className="text-xs ml-2 inline-block rounded-full bg-layer-2 px-2.5 py-1 text-secondary">
+                                {t("requirements.clarifications.history_unsaved")}
                               </span>
                             )}
                           </summary>
