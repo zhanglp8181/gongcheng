@@ -91,22 +91,33 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
       avatar_url: formData.avatar_url ?? undefined,
     };
     try {
-      await Promise.all([
-        updateCurrentUser(userDetailsPayload),
-        formData.password && handleSetPassword(formData.password),
-      ]);
+      await updateCurrentUser(userDetailsPayload);
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "User details update failed. Please try again!",
+        title: t("error"),
+        message: t("entity.update.failed", { entity: t("common.your_profile") }),
       });
+      return false;
     }
+    if (formData.password) {
+      try {
+        await handleSetPassword(formData.password);
+      } catch {
+        setToast({
+          type: "error",
+          title: t("error"),
+          message: t("entity.update.failed", { entity: t("password") }),
+        });
+        return false;
+      }
+    }
+    return true;
   };
 
   const onSubmit = async (formData: TProfileSetupFormValues) => {
     if (!user) return;
-    await handleSubmitUserDetail(formData);
+    if (!(await handleSubmitUserDetail(formData))) return;
     handleStepChange(EOnboardingSteps.PROFILE_SETUP);
   };
 

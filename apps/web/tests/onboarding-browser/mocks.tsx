@@ -8,6 +8,10 @@ export const testState = {
   userUpdates: [] as unknown[],
   profileUpdates: [] as unknown[],
   onboardingSteps: [] as unknown[],
+  toasts: [] as unknown[],
+  passwordAttempts: 0,
+  failProfile: new URLSearchParams(window.location.search).has("fail_profile"),
+  failPassword: new URLSearchParams(window.location.search).has("fail_password"),
 };
 (window as unknown as { onboardingTest: typeof testState }).onboardingTest = testState;
 
@@ -19,9 +23,12 @@ export function useUser() {
       last_name: "",
       avatar_url: "",
       display_name: "测试",
-      is_password_autoset: false,
+      is_password_autoset: new URLSearchParams(window.location.search).has("password_setup"),
     },
-    updateCurrentUser: async (value: unknown) => void testState.userUpdates.push(value),
+    updateCurrentUser: async (value: unknown) => {
+      testState.userUpdates.push(value);
+      if (testState.failProfile) throw new Error("simulated failure");
+    },
   };
 }
 
@@ -49,11 +56,16 @@ export class AuthService {
   async requestCSRFToken() {
     return { csrf_token: "sample" };
   }
-  async setPassword() {}
+  async setPassword() {
+    testState.passwordAttempts += 1;
+    if (testState.failPassword) throw new Error("simulated failure");
+  }
 }
 
 export function UserImageUploadModal() {
   return null;
 }
 
-export function setToast() {}
+export function setToast(value: unknown) {
+  testState.toasts.push(value);
+}

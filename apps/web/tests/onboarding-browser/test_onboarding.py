@@ -40,6 +40,66 @@ class OnboardingConsentTest(unittest.TestCase):
             finally:
                 browser.close()
 
+    def test_profile_failure_does_not_advance_onboarding(self):
+        address = os.environ.get("GONGCHENG_ONBOARDING_TEST_URL", "http://127.0.0.1:41681/")
+        chromium_path = os.environ.get("GONGCHENG_CHROMIUM_PATH")
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True, executable_path=chromium_path, args=["--no-sandbox"])
+            try:
+                page = browser.new_page()
+                page.goto(f"{address}?fail_profile=1&password_setup=1", wait_until="networkidle")
+                page.get_by_text("团队成员将看到这个姓名。", exact=True).wait_for(timeout=20000)
+                page.get_by_text("Set a password", exact=True).click()
+                page.locator("#first_name").fill("测试用户")
+                page.locator("#password").fill("Example-password-123!")
+                page.locator("#confirm-password").fill("Example-password-123!")
+                page.get_by_role("button", name="继续", exact=True).click(timeout=10000)
+                page.wait_for_function("window.onboardingTest.toasts.length === 1", timeout=10000)
+                state = page.evaluate("window.onboardingTest")
+                self.assertEqual(state["onboardingSteps"], [])
+                self.assertEqual(state["profileUpdates"], [])
+                self.assertEqual(state["passwordAttempts"], 0)
+                self.assertEqual(state["toasts"][0]["type"], "error")
+                self.assertIn("更新失败", state["toasts"][0]["message"])
+                page.evaluate("window.onboardingTest.failProfile = false")
+                page.get_by_role("button", name="继续", exact=True).click(timeout=10000)
+                page.wait_for_function("window.onboardingTest.onboardingSteps.length === 1", timeout=10000)
+                state = page.evaluate("window.onboardingTest")
+                self.assertEqual(len(state["userUpdates"]), 2)
+                self.assertEqual(state["passwordAttempts"], 1)
+                self.assertEqual(state["profileUpdates"], [])
+            finally:
+                browser.close()
+
+    def test_password_failure_does_not_advance_onboarding(self):
+        address = os.environ.get("GONGCHENG_ONBOARDING_TEST_URL", "http://127.0.0.1:41681/")
+        chromium_path = os.environ.get("GONGCHENG_CHROMIUM_PATH")
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True, executable_path=chromium_path, args=["--no-sandbox"])
+            try:
+                page = browser.new_page()
+                page.goto(f"{address}?password_setup=1&fail_password=1", wait_until="networkidle")
+                page.get_by_text("Set a password", exact=True).click()
+                page.locator("#first_name").fill("测试用户")
+                page.locator("#password").fill("Example-password-123!")
+                page.locator("#confirm-password").fill("Example-password-123!")
+                page.get_by_role("button", name="继续", exact=True).click(timeout=10000)
+                page.wait_for_function("window.onboardingTest.toasts.length === 1", timeout=10000)
+                state = page.evaluate("window.onboardingTest")
+                self.assertEqual(state["passwordAttempts"], 1)
+                self.assertEqual(state["onboardingSteps"], [])
+                self.assertEqual(state["profileUpdates"], [])
+                self.assertEqual(state["toasts"][0]["type"], "error")
+                self.assertIn("密码", state["toasts"][0]["message"])
+                page.evaluate("window.onboardingTest.failPassword = false")
+                page.get_by_role("button", name="继续", exact=True).click(timeout=10000)
+                page.wait_for_function("window.onboardingTest.onboardingSteps.length === 1", timeout=10000)
+                state = page.evaluate("window.onboardingTest")
+                self.assertEqual(state["passwordAttempts"], 2)
+                self.assertEqual(state["profileUpdates"], [])
+            finally:
+                browser.close()
+
     def test_admin_welcome_uses_brand_and_fits_narrow_viewport(self):
         address = os.environ.get("GONGCHENG_ONBOARDING_TEST_URL", "http://127.0.0.1:41681/")
         chromium_path = os.environ.get("GONGCHENG_CHROMIUM_PATH")
