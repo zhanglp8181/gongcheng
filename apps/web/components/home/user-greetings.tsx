@@ -10,6 +10,7 @@ import type { IUser } from "@plane/types";
 // plane ui
 // hooks
 import { useCurrentTime } from "@/hooks/use-current-time";
+import { formatHomeClock, formatHomeGreeting } from "./time-format";
 
 export interface IUserGreetingsView {
   user: IUser;
@@ -20,41 +21,21 @@ export function UserGreetingsView(props: IUserGreetingsView) {
   // current time hook
   const { currentTime } = useCurrentTime();
   // store hooks
-  const { t } = useTranslation();
-
-  const hour = new Intl.DateTimeFormat("en-US", {
-    hour12: false,
-    hour: "numeric",
-  }).format(currentTime);
-
-  const date = new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-  }).format(currentTime);
-
-  const weekDay = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-  }).format(currentTime);
-
-  const timeString = new Intl.DateTimeFormat("en-US", {
-    timeZone: user?.user_timezone,
-    hour12: false, // Use 24-hour format
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(currentTime);
-
-  const greeting = parseInt(hour, 10) < 12 ? "morning" : parseInt(hour, 10) < 18 ? "afternoon" : "evening";
+  const { t, currentLocale } = useTranslation();
+  const { period: greeting, text: dateTime } = formatHomeClock(currentTime, currentLocale, user?.user_timezone);
+  const isChinese = currentLocale === "zh-CN" || currentLocale === "zh-TW";
+  const greetingText = formatHomeGreeting(greeting, currentLocale, t);
 
   return (
     <div className="my-6 flex flex-col items-center">
       <h2 className="text-center text-h4-semibold">
-        {t("good")} {t(greeting)}, {user?.first_name} {user?.last_name}
+        {greetingText}
+        {isChinese ? "，" : ", "}
+        {user?.first_name} {user?.last_name}
       </h2>
       <h5 className="flex items-center gap-2 font-medium text-placeholder">
         <div>{greeting === "morning" ? "🌤️" : greeting === "afternoon" ? "🌥️" : "🌙️"}</div>
-        <div>
-          {weekDay}, {date} {timeString}
-        </div>
+        <div>{dateTime}</div>
       </h5>
     </div>
   );

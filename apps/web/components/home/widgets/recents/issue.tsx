@@ -10,12 +10,14 @@ import { PriorityIcon, StateGroupIcon } from "@plane/blocks/icons";
 import { Icon } from "@makeplane/propel/components/icon";
 import { WorkItemsOutline } from "@makeplane/propel/icons";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
+import { useTranslation } from "@plane/i18n";
 import type { TActivityEntityData, TIssueEntityData } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 // plane ui
-import { calculateTimeAgo, generateWorkItemLink } from "@plane/utils";
+import { generateWorkItemLink } from "@plane/utils";
 // components
 import { ListItem } from "@/components/core/list";
+import { formatHomeRelativeTime } from "@/components/home/time-format";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 // hooks
@@ -30,6 +32,7 @@ type BlockProps = {
 };
 export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
   const { activity, ref, workspaceSlug } = props;
+  const { currentLocale } = useTranslation();
   // hooks
   const { getStateById } = useProjectState();
   const { setPeekIssue } = useIssueDetail();
@@ -95,7 +98,7 @@ export const RecentIssue = observer(function RecentIssue(props: BlockProps) {
       }
       appendTitleElement={
         <div className="flex-shrink-0 text-caption-md-regular text-tertiary">
-          {calculateTimeAgo(activity.visited_at)}
+          {formatHomeRelativeTime(activity.visited_at, currentLocale)}
         </div>
       }
       quickActionElement={
