@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Tạo không gian làm việc của bạn",
-    "subheading": "Để bắt đầu với Plane, bạn cần tạo hoặc tham gia một không gian làm việc.",
+    "subheading": "Để bắt đầu với 共程, bạn cần tạo hoặc tham gia một không gian làm việc.",
     "form": {
       "name": {
         "label": "Đặt tên cho không gian làm việc của bạn",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Tổng quan về dự án, hoạt động và chỉ số",
-        "description": "Chào mừng đến với Plane, chúng tôi rất vui khi bạn ở đây. Tạo dự án đầu tiên của bạn và theo dõi mục công việc, trang này sẽ trở thành không gian giúp bạn tiến triển. Quản trị viên cũng sẽ thấy dự án giúp nhóm tiến triển.",
+        "description": "Chào mừng đến với 共程, chúng tôi rất vui khi bạn ở đây. Tạo dự án đầu tiên của bạn và theo dõi mục công việc, trang này sẽ trở thành không gian giúp bạn tiến triển. Quản trị viên cũng sẽ thấy dự án giúp nhóm tiến triển.",
         "primary_button": {
           "text": "Xây dựng dự án đầu tiên của bạn",
           "comic": {
-            "title": "Trong Plane, mọi thứ đều bắt đầu với dự án",
+            "title": "Trong 共程, mọi thứ đều bắt đầu với dự án",
             "description": "Dự án có thể là lộ trình sản phẩm, chiến dịch tiếp thị hoặc ra mắt xe mới."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Bắt đầu dự án đầu tiên của bạn",
           "comic": {
-            "title": "Trong Plane, mọi thứ đều bắt đầu với dự án",
+            "title": "Trong 共程, mọi thứ đều bắt đầu với dự án",
             "description": "Dự án có thể là lộ trình sản phẩm, chiến dịch tiếp thị hoặc ra mắt xe mới."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Bắt đầu dự án đầu tiên của bạn",
           "comic": {
-            "title": "Trong Plane, mọi thứ đều bắt đầu với dự án",
+            "title": "Trong 共程, mọi thứ đều bắt đầu với dự án",
             "description": "Dự án có thể là lộ trình sản phẩm, chiến dịch tiếp thị hoặc ra mắt xe mới."
           }
         }

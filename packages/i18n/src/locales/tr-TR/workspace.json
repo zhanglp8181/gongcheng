@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Çalışma Alanınızı Oluşturun",
-    "subheading": "Plane'i kullanmaya başlamak için bir çalışma alanı oluşturmalı veya katılmalısınız.",
+    "subheading": "共程'i kullanmaya başlamak için bir çalışma alanı oluşturmalı veya katılmalısınız.",
     "form": {
       "name": {
         "label": "Çalışma Alanınıza Ad Verin",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Projelerinizin, aktivitenizin ve metriklerinizin genel görünümü",
-        "description": "Plane'e hoş geldiniz, sizi aramızda görmekten heyecan duyuyoruz. İlk projenizi oluşturun ve iş öğelerinizi takip edin, bu sayfa ilerlemenize yardımcı olacak bir alana dönüşecek. Yöneticiler ayrıca ekiplerinin ilerlemesine yardımcı olacak öğeler görecek.",
+        "description": "共程'e hoş geldiniz, sizi aramızda görmekten heyecan duyuyoruz. İlk projenizi oluşturun ve iş öğelerinizi takip edin, bu sayfa ilerlemenize yardımcı olacak bir alana dönüşecek. Yöneticiler ayrıca ekiplerinin ilerlemesine yardımcı olacak öğeler görecek.",
         "primary_button": {
           "text": "İlk projenizi oluşturun",
           "comic": {
-            "title": "Plane'de her şey bir projeyle başlar",
+            "title": "共程'de her şey bir projeyle başlar",
             "description": "Bir proje, bir ürünün yol haritası, bir pazarlama kampanyası veya yeni bir araba lansmanı olabilir."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "İlk projenizi başlatın",
           "comic": {
-            "title": "Plane'de her şey bir projeyle başlar",
+            "title": "共程'de her şey bir projeyle başlar",
             "description": "Bir proje, bir ürünün yol haritası, bir pazarlama kampanyası veya yeni bir araba lansmanı olabilir."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "İlk projenizi başlatın",
           "comic": {
-            "title": "Plane'de her şey bir projeyle başlar",
+            "title": "共程'de her şey bir projeyle başlar",
             "description": "Bir proje, bir ürünün yol haritası, bir pazarlama kampanyası veya yeni bir araba lansmanı olabilir."
           }
         }

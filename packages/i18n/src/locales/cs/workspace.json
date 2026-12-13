@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Vytvořte si pracovní prostor",
-    "subheading": "Pro používání Plane musíte vytvořit nebo se připojit k pracovnímu prostoru.",
+    "subheading": "Pro používání 共程 musíte vytvořit nebo se připojit k pracovnímu prostoru.",
     "form": {
       "name": {
         "label": "Pojmenujte svůj pracovní prostor",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Přehled projektů, aktivit a metrik",
-        "description": "Vítejte v Plane, jsme rádi, že jste zde. Vytvořte první projekt, sledujte pracovní položky a tato stránka se promění v prostor pro váš pokrok. Správci zde uvidí i položky pomáhající týmu.",
+        "description": "Vítejte v 共程, jsme rádi, že jste zde. Vytvořte první projekt, sledujte pracovní položky a tato stránka se promění v prostor pro váš pokrok. Správci zde uvidí i položky pomáhající týmu.",
         "primary_button": {
           "text": "Vytvořte první projekt",
           "comic": {
-            "title": "Vše začíná projektem v Plane",
+            "title": "Vše začíná projektem v 共程",
             "description": "Projektem může být roadmapa produktu, marketingová kampaň nebo uvedení nového auta."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Začněte první projekt",
           "comic": {
-            "title": "Vše začíná projektem v Plane",
+            "title": "Vše začíná projektem v 共程",
             "description": "Projektem může být roadmapa produktu, marketingová kampaň nebo uvedení nového auta."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Začněte první projekt",
           "comic": {
-            "title": "Vše začíná projektem v Plane",
+            "title": "Vše začíná projektem v 共程",
             "description": "Projektem může být roadmapa produktu, marketingová kampaň nebo uvedení nového auta."
           }
         }

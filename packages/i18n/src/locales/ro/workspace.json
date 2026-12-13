@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Creează spațiul tău de lucru",
-    "subheading": "Pentru a începe să folosești Plane, trebuie să creezi sau să te alături unui spațiu de lucru.",
+    "subheading": "Pentru a începe să folosești 共程, trebuie să creezi sau să te alături unui spațiu de lucru.",
     "form": {
       "name": {
         "label": "Denumește-ți spațiul de lucru",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Prezentare generală a proiectelor, activităților și statisticilor tale",
-        "description": "Bine ai venit în Plane, suntem încântați să te avem aici. Creează primul tău proiect și urmărește activitățile, iar această pagină se va transforma într-un spațiu care te ajută să progresezi. Administratorii vor vedea și elementele care ajută echipa lor să progreseze.",
+        "description": "Bine ai venit în 共程, suntem încântați să te avem aici. Creează primul tău proiect și urmărește activitățile, iar această pagină se va transforma într-un spațiu care te ajută să progresezi. Administratorii vor vedea și elementele care ajută echipa lor să progreseze.",
         "primary_button": {
           "text": "Creează primul tău proiect",
           "comic": {
-            "title": "Totul începe cu un proiect în Plane",
+            "title": "Totul începe cu un proiect în 共程",
             "description": "Un proiect poate fi planul de dezvoltare a unui produs, o campanie de marketing sau lansarea unei noi mașini."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Începe primul tău proiect",
           "comic": {
-            "title": "Totul începe cu un proiect în Plane",
+            "title": "Totul începe cu un proiect în 共程",
             "description": "Un proiect poate fi o foaie de parcurs pentru un produs, o campanie de marketing sau lansarea unei noi mașini."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Începe primul tău proiect",
           "comic": {
-            "title": "Totul începe cu un proiect în Plane",
+            "title": "Totul începe cu un proiect în 共程",
             "description": "Un proiect poate fi o foaie de parcurs pentru un produs, o campanie de marketing sau lansarea unei noi mașini."
           }
         }

@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Create your workspace",
-    "subheading": "To start using Plane, you need to create or join a workspace.",
+    "subheading": "To start using 共程, you need to create or join a workspace.",
     "form": {
       "name": {
         "label": "Name your workspace",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Overview of your projects, activity, and metrics",
-        "description": "Welcome to Plane, we are excited to have you here. Create your first project and track your work items, and this page will transform into a space that helps you progress. Admins will also see items which help their team progress.",
+        "description": "Welcome to 共程, we are excited to have you here. Create your first project and track your work items, and this page will transform into a space that helps you progress. Admins will also see items which help their team progress.",
         "primary_button": {
           "text": "Build your first project",
           "comic": {
-            "title": "Everything starts with a project in Plane",
+            "title": "Everything starts with a project in 共程",
             "description": "A project could be a product's roadmap, a marketing campaign, or launching a new car."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Start your first project",
           "comic": {
-            "title": "Everything starts with a project in Plane",
+            "title": "Everything starts with a project in 共程",
             "description": "A project could be a product's roadmap, a marketing campaign, or launching a new car."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Start your first project",
           "comic": {
-            "title": "Everything starts with a project in Plane",
+            "title": "Everything starts with a project in 共程",
             "description": "A project could be a product's roadmap, a marketing campaign, or launching a new car."
           }
         }

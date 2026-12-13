@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Erstellen Sie einen Arbeitsbereich",
-    "subheading": "Um Plane verwenden zu können, müssen Sie einen Arbeitsbereich erstellen oder beitreten.",
+    "subheading": "Um 共程 verwenden zu können, müssen Sie einen Arbeitsbereich erstellen oder beitreten.",
     "form": {
       "name": {
         "label": "Geben Sie Ihrem Arbeitsbereich einen Namen",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Übersicht über Projekte, Aktivitäten und Kennzahlen",
-        "description": "Willkommen bei Plane, wir freuen uns, dass Sie hier sind. Erstellen Sie Ihr erstes Projekt, verfolgen Sie Arbeitselemente und diese Seite verwandelt sich in einen Ort für Ihren Fortschritt. Administratoren sehen hier zusätzlich teamrelevante Elemente.",
+        "description": "Willkommen bei 共程, wir freuen uns, dass Sie hier sind. Erstellen Sie Ihr erstes Projekt, verfolgen Sie Arbeitselemente und diese Seite verwandelt sich in einen Ort für Ihren Fortschritt. Administratoren sehen hier zusätzlich teamrelevante Elemente.",
         "primary_button": {
           "text": "Erstes Projekt erstellen",
           "comic": {
-            "title": "Alles beginnt mit einem Projekt in Plane",
+            "title": "Alles beginnt mit einem Projekt in 共程",
             "description": "Ein Projekt kann eine Produkt-Roadmap, eine Marketingkampagne oder die Markteinführung eines neuen Autos sein."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Erstes Projekt erstellen",
           "comic": {
-            "title": "Alles beginnt mit einem Projekt in Plane",
+            "title": "Alles beginnt mit einem Projekt in 共程",
             "description": "Ein Projekt kann eine Produkt-Roadmap, eine Marketingkampagne oder die Markteinführung eines neuen Autos sein."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Erstes Projekt erstellen",
           "comic": {
-            "title": "Alles beginnt mit einem Projekt in Plane",
+            "title": "Alles beginnt mit einem Projekt in 共程",
             "description": "Ein Projekt kann eine Produkt-Roadmap, eine Marketingkampagne oder die Markteinführung eines neuen Autos sein."
           }
         }

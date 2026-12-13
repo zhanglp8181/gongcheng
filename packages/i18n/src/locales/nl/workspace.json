@@ -1,7 +1,7 @@
 {
   "workspace_creation": {
     "heading": "Maak je werkruimte aan",
-    "subheading": "Om Plane te gebruiken moet je een werkruimte aanmaken of aan een werkruimte deelnemen.",
+    "subheading": "Om 共程 te gebruiken moet je een werkruimte aanmaken of aan een werkruimte deelnemen.",
     "form": {
       "name": {
         "label": "Geef je werkruimte een naam",
@@ -54,11 +54,11 @@
     "empty_state": {
       "general": {
         "title": "Overzicht van je projecten, activiteit en statistieken",
-        "description": "Welkom bij Plane, we zijn blij dat je er bent. Maak je eerste project aan en volg je werkitems, en deze pagina verandert in een plek die je helpt vooruit te komen. Beheerders zien ook items die hun team helpen vooruit te komen.",
+        "description": "Welkom bij 共程, we zijn blij dat je er bent. Maak je eerste project aan en volg je werkitems, en deze pagina verandert in een plek die je helpt vooruit te komen. Beheerders zien ook items die hun team helpen vooruit te komen.",
         "primary_button": {
           "text": "Bouw je eerste project",
           "comic": {
-            "title": "Alles begint met een project in Plane",
+            "title": "Alles begint met een project in 共程",
             "description": "Een project kan een productroadmap zijn, een marketingcampagne of de lancering van een nieuwe auto."
           }
         }
@@ -200,7 +200,7 @@
         "primary_button": {
           "text": "Start je eerste project",
           "comic": {
-            "title": "Alles begint met een project in Plane",
+            "title": "Alles begint met een project in 共程",
             "description": "Een project kan een productroadmap zijn, een marketingcampagne of de lancering van een nieuwe auto."
           }
         }
@@ -211,7 +211,7 @@
         "primary_button": {
           "text": "Start je eerste project",
           "comic": {
-            "title": "Alles begint met een project in Plane",
+            "title": "Alles begint met een project in 共程",
             "description": "Een project kan een productroadmap zijn, een marketingcampagne of de lancering van een nieuwe auto."
           }
         }
