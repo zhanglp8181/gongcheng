@@ -97,7 +97,7 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What's your role?" description="Let's set up Plane for how you work." />
+      <CommonOnboardingHeader title="What's your role?" description="Let's set up 共程 for how you work." />
       {/* Role Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-3 text-body-sm-semibold text-placeholder">Select one</legend>

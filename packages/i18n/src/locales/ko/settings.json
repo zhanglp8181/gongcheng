@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "팀원에게 이 이름이 표시됩니다.",
       "change_email_modal": {
         "title": "이메일 변경",
         "description": "확인 링크를 받으려면 새 이메일 주소를 입력하세요.",

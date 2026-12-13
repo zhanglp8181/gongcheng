@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Rekan tim Anda akan melihat nama ini.",
       "change_email_modal": {
         "title": "Ubah email",
         "description": "Masukkan alamat email baru untuk menerima tautan verifikasi.",

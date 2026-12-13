@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "團隊成員將看到這個姓名。",
       "change_email_modal": {
         "title": "變更電子郵件",
         "description": "請輸入新的電子郵件地址以接收驗證連結。",

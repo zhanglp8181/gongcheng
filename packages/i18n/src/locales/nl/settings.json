@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Uw teamleden zien deze naam.",
       "change_email_modal": {
         "title": "E-mail wijzigen",
         "description": "Voer een nieuw e-mailadres in om een verificatielink te ontvangen.",

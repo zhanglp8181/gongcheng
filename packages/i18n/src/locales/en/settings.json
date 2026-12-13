@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Your teammates will see this name.",
       "change_email_modal": {
         "title": "Change email",
         "description": "Enter a new email address to receive a verification link.",

@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Tus compañeros de equipo verán este nombre.",
       "change_email_modal": {
         "title": "Cambiar correo electrónico",
         "description": "Introduce una nueva dirección de correo electrónico para recibir un enlace de verificación.",

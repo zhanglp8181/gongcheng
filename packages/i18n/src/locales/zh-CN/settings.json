@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "团队成员将看到这个姓名。",
       "change_email_modal": {
         "title": "更改邮箱",
         "description": "请输入新的邮箱地址以接收验证链接。",

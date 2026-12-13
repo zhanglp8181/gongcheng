@@ -22,13 +22,11 @@ import { getFileURL, getPasswordStrength, validatePersonName } from "@plane/util
 // components
 import { UserImageUploadModal } from "@/components/core/modals/user-image-upload-modal";
 // hooks
-import { useInstance } from "@/hooks/store/use-instance";
-import { useUser, useUserProfile } from "@/hooks/store/user";
+import { useUser } from "@/hooks/store/user";
 // services
 import { AuthService } from "@/services/auth.service";
 // local components
 import { CommonOnboardingHeader } from "../common";
-import { MarketingConsent } from "./consent";
 import { SetPasswordRoot } from "./set-password";
 
 type Props = {
@@ -43,7 +41,6 @@ export type TProfileSetupFormValues = {
   confirm_password?: string;
   role?: string;
   use_case?: string[];
-  has_marketing_email_consent?: boolean;
 };
 
 const authService = new AuthService();
@@ -54,7 +51,6 @@ const defaultValues: Partial<TProfileSetupFormValues> = {
   avatar_url: "",
   password: undefined,
   confirm_password: undefined,
-  has_marketing_email_consent: true,
 };
 
 export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepChange }: Props) {
@@ -63,8 +59,6 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
   const [isImageUploadModalOpen, setIsImageUploadModalOpen] = useState(false);
   // store hooks
   const { data: user, updateCurrentUser } = useUser();
-  const { updateUserProfile } = useUserProfile();
-  const { config: instanceConfig } = useInstance();
   // form info
   const {
     getValues,
@@ -112,9 +106,6 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
 
   const onSubmit = async (formData: TProfileSetupFormValues) => {
     if (!user) return;
-    updateUserProfile({
-      has_marketing_email_consent: formData.has_marketing_email_consent,
-    });
     await handleSubmitUserDetail(formData);
     handleStepChange(EOnboardingSteps.PROFILE_SETUP);
   };
@@ -152,7 +143,10 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="Create your profile." description="This is how you will appear in Plane." />
+      <CommonOnboardingHeader
+        title={t("common.your_profile")}
+        description={t("account_settings.profile.onboarding_description")}
+      />
 
       {/* Profile Picture Section */}
       <Controller
@@ -249,16 +243,6 @@ export const ProfileSetupStep = observer(function ProfileSetupStep({ handleStepC
           label={t("common.continue")}
         />
       </div>
-
-      {/* Marketing Consent */}
-      {!instanceConfig?.is_self_managed && (
-        <MarketingConsent
-          isChecked={!!watch("has_marketing_email_consent")}
-          handleChange={(has_marketing_email_consent) =>
-            setValue("has_marketing_email_consent", has_marketing_email_consent)
-          }
-        />
-      )}
     </form>
   );
 });

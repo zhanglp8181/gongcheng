@@ -83,7 +83,7 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What brings you to Plane?" description="Tell us your goals and team size." />
+      <CommonOnboardingHeader title="What brings you to 共程?" description="Tell us your goals and team size." />
 
       {/* Use Case Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">

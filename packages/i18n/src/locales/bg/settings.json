@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Това име ще се вижда от колегите ви.",
       "change_email_modal": {
         "title": "Промяна на имейла",
         "description": "Въведете нов имейл адрес, за да получите връзка за потвърждение.",

@@ -6,14 +6,11 @@
 
 import { observer } from "mobx-react";
 import Link from "next/link";
-import { useTheme as useNextTheme } from "next-themes";
 // ui
 import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
-import { resolveGeneralTheme } from "@plane/utils";
+import { InstituteLogo } from "@plane/blocks/icons";
 // hooks
-import TakeoffIconDark from "@/app/assets/logos/takeoff-icon-dark.svg?url";
-import TakeoffIconLight from "@/app/assets/logos/takeoff-icon-light.svg?url";
 import { useTheme } from "@/hooks/store";
 // icons
 
@@ -21,19 +18,14 @@ export const NewUserPopup = observer(function NewUserPopup() {
   // hooks
   const { isNewUserPopup, toggleNewUserPopup } = useTheme();
   const { t } = useTranslation();
-  // theme
-  const { resolvedTheme } = useNextTheme();
 
   if (!isNewUserPopup) return <></>;
   return (
-    <div className="shadow-md absolute right-8 bottom-8 w-96 rounded-lg border border-subtle bg-surface-1 p-6">
-      <div className="flex gap-4">
+    <div className="shadow-md absolute right-4 bottom-4 w-96 max-w-[calc(100vw-2rem)] rounded-lg border border-subtle bg-surface-1 p-6 sm:right-8 sm:bottom-8">
+      <div className="flex flex-col-reverse gap-4 sm:flex-row">
         <div className="grow">
           <div className="text-body-sm-semibold">{t("create_workspace")}</div>
-          <div className="py-2 text-body-xs-medium text-tertiary">
-            Instance setup done! Welcome to Plane instance portal. Start your journey with by creating your first
-            workspace.
-          </div>
+          <div className="py-2 text-body-xs-medium text-tertiary">{t("workspace_creation.subheading")}</div>
           <div className="flex items-center gap-4 pt-2">
             <Button
               variant="primary"
@@ -47,12 +39,7 @@ export const NewUserPopup = observer(function NewUserPopup() {
           </div>
         </div>
         <div className="flex shrink-0 items-center justify-center">
-          <img
-            src={resolveGeneralTheme(resolvedTheme) === "dark" ? TakeoffIconDark : TakeoffIconLight}
-            height={80}
-            width={80}
-            alt="Plane icon"
-          />
+          <InstituteLogo />
         </div>
       </div>
     </div>

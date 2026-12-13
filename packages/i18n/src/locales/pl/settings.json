@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Członkowie zespołu zobaczą tę nazwę.",
       "change_email_modal": {
         "title": "Zmień e-mail",
         "description": "Wpisz nowy adres e-mail, aby otrzymać link weryfikacyjny.",

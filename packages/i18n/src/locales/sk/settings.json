@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Toto meno uvidia vaši kolegovia.",
       "change_email_modal": {
         "title": "Zmeniť e-mail",
         "description": "Zadajte novú e-mailovú adresu, aby ste dostali overovací odkaz.",

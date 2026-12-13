@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Các thành viên trong nhóm sẽ thấy tên này.",
       "change_email_modal": {
         "title": "Đổi email",
         "description": "Nhập địa chỉ email mới để nhận liên kết xác minh.",

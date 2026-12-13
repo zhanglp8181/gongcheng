@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Colegii de echipă vor vedea acest nume.",
       "change_email_modal": {
         "title": "Schimbă e-mailul",
         "description": "Introduceți o nouă adresă de e-mail pentru a primi un link de verificare.",

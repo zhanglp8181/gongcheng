@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Vos collègues verront ce nom.",
       "change_email_modal": {
         "title": "Changer d’adresse e-mail",
         "description": "Saisissez une nouvelle adresse e-mail pour recevoir un lien de vérification.",

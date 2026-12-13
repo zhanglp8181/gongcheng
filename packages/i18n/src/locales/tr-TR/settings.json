@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Ekip arkadaşlarınız bu adı görecek.",
       "change_email_modal": {
         "title": "E-postayı değiştir",
         "description": "Doğrulama bağlantısı almak için yeni bir e-posta adresi girin.",

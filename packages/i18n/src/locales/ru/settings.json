@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "Это имя увидят участники вашей команды.",
       "change_email_modal": {
         "title": "Изменить email",
         "description": "Введите новый адрес электронной почты, чтобы получить ссылку для подтверждения.",

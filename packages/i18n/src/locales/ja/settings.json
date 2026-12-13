@@ -1,6 +1,7 @@
 {
   "account_settings": {
     "profile": {
+      "onboarding_description": "この名前はチームメンバーに表示されます。",
       "change_email_modal": {
         "title": "メールアドレスを変更",
         "description": "確認リンクを受け取るには、新しいメールアドレスを入力してください。",

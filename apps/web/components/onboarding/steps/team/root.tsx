@@ -307,8 +307,8 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
       }}
     >
       <CommonOnboardingHeader
-        title="Invite your teammates"
-        description="Work in plane happens best with your team. Invite them now to use Plane to its potential."
+        title={t("home.empty.invite_team.title")}
+        description={t("home.empty.invite_team.description")}
       />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">
